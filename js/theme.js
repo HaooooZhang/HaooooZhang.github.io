@@ -75,27 +75,43 @@
   let requestPanelPlace = null;
 
   const initIndexPanel = () => {
-    const toggle = document.querySelector("[data-index-toggle]");
+    const toggles = Array.from(document.querySelectorAll("[data-index-toggle]"));
     const panel = document.querySelector("[data-index-panel]");
-    if (!toggle || !panel) {
+    if (toggles.length === 0 || !panel) {
       return;
     }
 
     const searchInput = panel.querySelector("[data-filter-title]");
     let isOpen = false;
+    let activeToggle = toggles[toggles.length - 1];
+
+    const pickVisibleToggle = () => {
+      const visible = toggles.find((toggle) => {
+        const rect = toggle.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
+      });
+      return visible || activeToggle;
+    };
 
     const place = () => {
-      const rect = toggle.getBoundingClientRect();
+      activeToggle = pickVisibleToggle();
+      const rect = activeToggle.getBoundingClientRect();
       const right = window.innerWidth < 640 ? 12 : Math.max(12, window.innerWidth - rect.right);
       panel.style.setProperty("--panel-top", `${Math.round(rect.bottom + 10)}px`);
       panel.style.setProperty("--panel-right", `${Math.round(right)}px`);
     };
 
+    const setExpanded = (open) => {
+      toggles.forEach((toggle) => {
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "关闭文章索引与筛选" : "打开文章索引与筛选");
+      });
+    };
+
     const setOpen = (open) => {
       isOpen = open;
       panel.classList.toggle("is-open", open);
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "关闭文章索引与筛选" : "打开文章索引与筛选");
+      setExpanded(open);
       if (open) {
         place();
         if (finePointerQuery.matches && searchInput) {
@@ -108,7 +124,12 @@
       }
     };
 
-    toggle.addEventListener("click", () => setOpen(!isOpen));
+    toggles.forEach((toggle) => {
+      toggle.addEventListener("click", () => {
+        activeToggle = toggle;
+        setOpen(!isOpen);
+      });
+    });
 
     if (new URLSearchParams(window.location.search).has("panel")) {
       setOpen(true);
@@ -118,7 +139,10 @@
       if (!isOpen) {
         return;
       }
-      if (panel.contains(event.target) || toggle.contains(event.target)) {
+      if (panel.contains(event.target)) {
+        return;
+      }
+      if (toggles.some((toggle) => toggle.contains(event.target))) {
         return;
       }
       setOpen(false);
@@ -127,7 +151,7 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && isOpen) {
         setOpen(false);
-        toggle.focus();
+        activeToggle.focus();
       }
     });
 
@@ -143,18 +167,29 @@
   initIndexPanel();
 
   const initCondensingHeader = () => {
-    const header = document.querySelector(".site-header");
+    const header = document.querySelector("[data-site-header]");
     if (!header) {
       return;
     }
 
-    const threshold = 32;
+    const root = document.documentElement;
     let ticking = false;
+
+    const measure = () => {
+      const wasCondensed = header.classList.contains("is-condensed");
+      if (wasCondensed) {
+        header.classList.remove("is-condensed");
+      }
+      root.style.setProperty("--header-space", `${header.offsetHeight}px`);
+      if (wasCondensed) {
+        header.classList.add("is-condensed");
+      }
+    };
 
     const update = () => {
       ticking = false;
       const scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
-      header.classList.toggle("is-condensed", scrollTop > threshold);
+      header.classList.toggle("is-condensed", scrollTop > 40);
       if (requestPanelPlace) {
         requestPanelPlace();
       }
@@ -167,8 +202,15 @@
       }
     };
 
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", () => {
+      measure();
+      onScroll();
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(measure);
+    }
 
     update();
   };
