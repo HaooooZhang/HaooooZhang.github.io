@@ -34,6 +34,19 @@
   </div>
 </aside>
 
+<script id="all-posts-data" type="application/json"><%- JSON.stringify(site.posts.sort('date', -1).map(function (post) {
+  var summary = strip_html(post.excerpt || post.content);
+  return {
+    title: post.title,
+    path: url_for(post.path),
+    date: date(post.date, "YYYY.MM.DD"),
+    datetime: date_xml(post.date),
+    categories: post.categories.map(function (c) { return { name: c.name, path: url_for(c.path) }; }),
+    tags: post.tags.map(function (t) { return { name: t.name, path: url_for(t.path) }; }),
+    summary: summary.substr(0, 240) + (summary.length > 240 ? "……" : "")
+  };
+})).replace(/</g, "\\u003c") %></script>
+
 <div class="post-list" data-post-list>
   <% page.posts.each(function (post) { %>
   <% var summary = strip_html(post.excerpt || post.content); %>
