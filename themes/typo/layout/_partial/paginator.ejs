@@ -1,5 +1,5 @@
 <% if (page.total > 1){ %>
-<div class="paginator">
-  <%- paginator({ prev_text: '<', next_text: '>' }) %>
-</div>
+<nav class="paginator" aria-label="分页">
+  <%- paginator({ prev_text: '‹', next_text: '›', escape: false }) %>
+</nav>
 <% } %>

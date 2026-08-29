@@ -1,16 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= config.language || 'zh-CN' %>">
 <%- partial('_partial/head') %>
 
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
   <%- partial('_partial/header') %>
-  <main class="main">
+  <main class="main" id="main">
     <%- body %>
   </main>
   <%- partial('_partial/footer') %>
-  <button class="back-to-top" type="button" aria-label="Back to top" data-back-to-top>
-    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+
+  <button class="to-top" type="button" aria-label="回到顶部" data-to-top hidden>
+    <svg class="to-top-ring" viewBox="0 0 52 52" aria-hidden="true">
+      <circle class="ring-track" cx="26" cy="26" r="23"></circle>
+      <circle class="ring-bar" cx="26" cy="26" r="23"></circle>
+    </svg>
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
   </button>
+
   <%- js('js/theme.js') %>
 </body>
 

@@ -1,18 +1,23 @@
 <article class="post">
-  <% if (is_post()) { %>
-  <div class="post-title"><%= page.title %></div>
-  <div class="post-meta">
-    <div class="date"><%- date(page.date, "YYYY MMMM Do") %></div>
-    <div class="tags">
-      <% page.tags.forEach(function (tag) { %>
-      <div class="tag-item"><a href="<%- url_for(tag.path) %>"><%- tag.name %></a></div>
+  <header class="post-head">
+    <div class="post-meta">
+      <time datetime="<%- date_xml(page.date) %>"><%- date(page.date, "YYYY 年 M 月 D 日") %></time>
+      <% page.categories.forEach(function (category) { %>
+      <span class="meta-dot" aria-hidden="true"></span>
+      <a class="meta-cat" href="<%- url_for(category.path) %>"><%= category.name %></a>
       <% }) %>
     </div>
-  </div>
-  <% } %>
+    <h1 class="post-title"><%= page.title %></h1>
+    <% if (page.tags && page.tags.length) { %>
+    <div class="post-tags">
+      <% page.tags.forEach(function (tag) { %>
+      <a class="tag" href="<%- url_for(tag.path) %>"># <%= tag.name %></a>
+      <% }) %>
+    </div>
+    <% } %>
+  </header>
 
   <main class="post-content"><%- page.content %></main>
-
 </article>
 
 <%- js('js/highlight.js') %>

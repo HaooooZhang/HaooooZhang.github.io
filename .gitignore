@@ -7,6 +7,9 @@ public/
 .deploy*/
 _multiconfig.yml
 themes/hipaper
+.impeccable
+DESIGN.md
+PRODUCT.md
 
 # Keep typo theme changes in this repo only (do not treat as nested repo)
 themes/typo/.git/

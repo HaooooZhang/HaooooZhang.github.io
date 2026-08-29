@@ -3,8 +3,8 @@ favicon: /icon.svg
 icon: /icon.svg
 
 menu:
-  archives: /archives
-  about: /about
+  归档: /archives
+  关于: /about
 
 category_icons:
   default: fa-solid fa-folder

@@ -1,61 +1,68 @@
-<aside class="side-index" data-side-index>
-  <div class="side-index-inner">
-    <section class="side-index-section">
-      <div class="side-index-title">搜索</div>
-      <input class="side-index-search" type="search" placeholder="搜索标题..." data-filter-title />
-    </section>
-
-    <section class="side-index-section">
-      <div class="side-index-title">分类</div>
-      <div class="side-index-category-list">
-        <% site.categories.sort('name').each(function (category) { %>
-        <% var iconClass = (theme.category_icons && theme.category_icons[category.name]) || (theme.category_icons && theme.category_icons.default) || 'fa-regular fa-folder-open'; %>
-        <button class="side-index-category" type="button" data-filter-category="<%= category.name %>">
-          <i class="<%= iconClass %>" aria-hidden="true"></i>
-          <span class="name"><%= category.name %></span>
-          <span class="count"><%= category.length %></span>
-        </button>
-        <% }) %>
-      </div>
-    </section>
-
-    <section class="side-index-section">
-      <div class="side-index-title">标签</div>
-      <div class="side-index-tag-list">
-        <% site.tags.sort('-length').each(function (tag) { %>
-        <button class="side-index-tag" type="button" data-filter-tag="<%= tag.name %>">
-          <span class="name"><%= tag.name %></span>
-          <span class="count"><%= tag.length %></span>
-        </button>
-        <% }) %>
-      </div>
-    </section>
-
-    <div class="side-index-footer">
-      <button class="side-index-clear" type="button" data-filter-clear>清除筛选</button>
-    </div>
+<aside class="index-panel" id="index-panel" data-index-panel aria-label="文章索引与筛选">
+  <div class="index-search">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" placeholder="搜索文章标题…" aria-label="搜索文章标题" autocomplete="off" data-filter-title />
   </div>
-</aside>
-<div class="side-index-mask" data-index-mask></div>
 
-<div class="post-list">
-  <% page.posts.each(function (post) { %>
-  <section class="post-item" data-title="<%= post.title %>" data-categories="<%= post.categories.map(function (c) { return c.name; }).join('||') %>" data-tags="<%= post.tags.map(function (t) { return t.name; }).join('||') %>">
-    <a class="post-item-title" href="<%- url_for(post.path) %>"><%= post.title %></a>
-    <div class="post-item-summary">
-      <%- strip_html(post.excerpt || post.content).substr(0, 240) %>
-      <a class="read-more" href="<%- url_for(post.path) %>"> ... </a>
-    </div>
-    <div class="post-item-extra">
-      <div class="date"><%- date(post.date, "YYYY.MM.DD") %></div>
-      <div class="tags">
-        <% post.tags.map(tag => tag.name).forEach(function (tag) { %>
-        <div class="tag-item"><%- tag %></div>
-        <% }) %>
-      </div>
+  <section class="index-group">
+    <h3 class="index-label">分类</h3>
+    <div class="index-chips">
+      <% site.categories.sort('name').each(function (category) { %>
+      <button class="chip" type="button" data-filter-category="<%= category.name %>" aria-pressed="false">
+        <span class="name"><%= category.name %></span>
+        <span class="count"><%= category.length %></span>
+      </button>
+      <% }) %>
     </div>
   </section>
+
+  <section class="index-group">
+    <h3 class="index-label">标签</h3>
+    <div class="index-chips">
+      <% site.tags.sort('-length').each(function (tag) { %>
+      <button class="chip" type="button" data-filter-tag="<%= tag.name %>" aria-pressed="false">
+        <span class="name"><%= tag.name %></span>
+        <span class="count"><%= tag.length %></span>
+      </button>
+      <% }) %>
+    </div>
+  </section>
+
+  <div class="index-panel-foot">
+    <button class="index-clear" type="button" data-filter-clear disabled>清除筛选</button>
+    <span class="index-count" data-filter-count aria-live="polite"></span>
+  </div>
+</aside>
+
+<div class="post-list" data-post-list>
+  <% page.posts.each(function (post) { %>
+  <% var summary = strip_html(post.excerpt || post.content); %>
+  <% var categories = post.categories.map(function (c) { return c.name; }); %>
+  <article class="post-card" data-sheen
+    data-title="<%= post.title %>"
+    data-categories="<%= categories.join('||') %>"
+    data-tags="<%= post.tags.map(function (t) { return t.name; }).join('||') %>">
+    <header class="card-meta">
+      <time datetime="<%- date_xml(post.date) %>"><%- date(post.date, "YYYY.MM.DD") %></time>
+      <% if (categories.length) { %>
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span class="meta-cat"><%= categories[0] %></span>
+      <% } %>
+    </header>
+    <h2 class="card-title"><a href="<%- url_for(post.path) %>"><%= post.title %></a></h2>
+    <p class="card-summary"><%= summary.substr(0, 240) %><% if (summary.length > 240) { %>……<% } %></p>
+    <footer class="card-foot">
+      <div class="card-tags">
+        <% post.tags.forEach(function (tag) { %>
+        <a class="tag" href="<%- url_for(tag.path) %>"># <%= tag.name %></a>
+        <% }) %>
+      </div>
+      <a class="read-more" href="<%- url_for(post.path) %>">阅读全文<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+    </footer>
+  </article>
   <% }) %>
 </div>
+
+<p class="empty-hint" data-filter-empty hidden>没有找到符合条件的文章，试试清除筛选。</p>
 
 <%- partial('_partial/paginator') %>

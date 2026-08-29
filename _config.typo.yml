@@ -3,7 +3,7 @@ favicon: /source/icon.png
 icon: /source/icon.png
 
 menu:
-  archives: /archives
-  about: /about
+  归档: /archives
+  关于: /about
 
 copyright: 2025-2026 MYUMOON. All rights reserved.

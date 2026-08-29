@@ -1,17 +1,25 @@
-<header class="header">
-  <section class="header-container">
-    <div class="logo-wrap">
+<header class="site-header">
+  <div class="header-bar">
+    <a class="logo" href="<%- url_for() %>"><%= config.title %></a>
+
+    <nav class="nav" aria-label="站点导航">
+      <ul class="nav-list">
+        <% for (name in theme.menu) { %>
+        <li><a href="<%- url_for(theme.menu[name]) %>"><%= name %></a></li>
+        <% } %>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
       <% if (is_home()) { %>
-      <button class="index-toggle" type="button" aria-label="Toggle index" data-index-toggle aria-expanded="false">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      <button class="icon-btn" type="button" data-index-toggle aria-expanded="false" aria-controls="index-panel" aria-label="打开文章索引与筛选">
+        <i class="fa-solid fa-sliders" aria-hidden="true"></i>
       </button>
       <% } %>
-      <a class="logo" href="<%- url_for() %>"><%= config.title %></a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式">
+        <i class="fa-regular fa-moon i-moon" aria-hidden="true"></i>
+        <i class="fa-regular fa-sun i-sun" aria-hidden="true"></i>
+      </button>
     </div>
-    <ul class="nav">
-      <% for (name in theme.menu) { %>
-      <li><a href="<%- url_for(theme.menu[name]) %>"><%= name %></a></li>
-      <% } %>
-    </ul>
-  </section>
+  </div>
 </header>
