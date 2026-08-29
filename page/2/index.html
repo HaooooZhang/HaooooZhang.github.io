@@ -1,29 +1,49 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
   <title>
     
 
     浅月暮雨的魔法书 | Myumoon&#39;s Blog
   </title>
 
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var t = params.get("theme");
+        if (t !== "light" && t !== "dark") {
+          t = localStorage.getItem("myumoon-theme");
+        }
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (err) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
+  <meta content="#F5F7F8" id="meta-theme-color" name="theme-color" />
+  <meta content="Myumoon&#39;s Blog" name="description" />
+
   
   <link rel="shortcut icon" href="/source/icon.png">
   
 
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  
-
-  <!-- 字体 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   
 <link rel="stylesheet" href="/css/root.css">
@@ -36,208 +56,233 @@
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
+
 <body>
-  <header class="header">
-  <section class="header-container">
-    <div class="logo-wrap">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+  <div class="header-bar">
+    <a class="logo" href="/">浅月暮雨的魔法书</a>
+
+    <nav class="nav" aria-label="站点导航">
+      <ul class="nav-list">
+        
+        <li><a href="/archives">归档</a></li>
+        
+        <li><a href="/about">关于</a></li>
+        
+      </ul>
+    </nav>
+
+    <div class="header-actions">
       
-      <button class="index-toggle" type="button" aria-label="Toggle index" data-index-toggle aria-expanded="false">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      <button class="icon-btn" type="button" data-index-toggle aria-expanded="false" aria-controls="index-panel" aria-label="打开文章索引与筛选">
+        <i class="fa-solid fa-sliders" aria-hidden="true"></i>
       </button>
       
-      <a class="logo" href="/">浅月暮雨的魔法书</a>
-    </div>
-    <ul class="nav">
-      
-      <li><a href="/archives">archives</a></li>
-      
-      <li><a href="/about">about</a></li>
-      
-    </ul>
-  </section>
-</header>
-  <main class="main">
-    <aside class="side-index" data-side-index>
-  <div class="side-index-inner">
-    <section class="side-index-section">
-      <div class="side-index-title">搜索</div>
-      <input class="side-index-search" type="search" placeholder="搜索标题..." data-filter-title />
-    </section>
-
-    <section class="side-index-section">
-      <div class="side-index-title">分类</div>
-      <div class="side-index-category-list">
-        
-        
-        <button class="side-index-category" type="button" data-filter-category="文学">
-          <i class="fa-solid fa-folder" aria-hidden="true"></i>
-          <span class="name">文学</span>
-          <span class="count">2</span>
-        </button>
-        
-        
-        <button class="side-index-category" type="button" data-filter-category="文章">
-          <i class="fa-solid fa-folder" aria-hidden="true"></i>
-          <span class="name">文章</span>
-          <span class="count">7</span>
-        </button>
-        
-        
-        <button class="side-index-category" type="button" data-filter-category="笔记">
-          <i class="fa-solid fa-folder" aria-hidden="true"></i>
-          <span class="name">笔记</span>
-          <span class="count">1</span>
-        </button>
-        
-      </div>
-    </section>
-
-    <section class="side-index-section">
-      <div class="side-index-title">标签</div>
-      <div class="side-index-tag-list">
-        
-        <button class="side-index-tag" type="button" data-filter-tag="历史">
-          <span class="name">历史</span>
-          <span class="count">4</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="文字">
-          <span class="name">文字</span>
-          <span class="count">2</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="江南文化">
-          <span class="name">江南文化</span>
-          <span class="count">2</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="Minecraft">
-          <span class="name">Minecraft</span>
-          <span class="count">2</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="整合包">
-          <span class="name">整合包</span>
-          <span class="count">2</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="归档">
-          <span class="name">归档</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="近代史">
-          <span class="name">近代史</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="电影">
-          <span class="name">电影</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="诗词">
-          <span class="name">诗词</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="学习">
-          <span class="name">学习</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="历史&amp;人文">
-          <span class="name">历史&amp;人文</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="社会分层">
-          <span class="name">社会分层</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="法国大革命">
-          <span class="name">法国大革命</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="文化">
-          <span class="name">文化</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="读书笔记">
-          <span class="name">读书笔记</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="人民之春">
-          <span class="name">人民之春</span>
-          <span class="count">1</span>
-        </button>
-        
-      </div>
-    </section>
-
-    <div class="side-index-footer">
-      <button class="side-index-clear" type="button" data-filter-clear>清除筛选</button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式">
+        <i class="fa-regular fa-moon i-moon" aria-hidden="true"></i>
+        <i class="fa-regular fa-sun i-sun" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
-</aside>
-<div class="side-index-mask" data-index-mask></div>
+</header>
 
-<div class="post-list">
-  
-  <section class="post-item" data-title="归档 | 过去写的文字" data-categories="文学" data-tags="归档||文字">
-    <a class="post-item-title" href="/2025/02/01/achieve-article/">归档 | 过去写的文字</a>
-    <div class="post-item-summary">
+  <main class="main" id="main">
+    <aside class="index-panel" id="index-panel" data-index-panel aria-label="文章索引与筛选">
+  <div class="index-search">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" placeholder="搜索文章标题…" aria-label="搜索文章标题" autocomplete="off" data-filter-title />
+  </div>
+
+  <section class="index-group">
+    <h3 class="index-label">分类</h3>
+    <div class="index-chips">
       
+      <button class="chip" type="button" data-filter-category="文学" aria-pressed="false">
+        <span class="name">文学</span>
+        <span class="count">2</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-category="文章" aria-pressed="false">
+        <span class="name">文章</span>
+        <span class="count">7</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-category="笔记" aria-pressed="false">
+        <span class="name">笔记</span>
+        <span class="count">1</span>
+      </button>
+      
+    </div>
+  </section>
+
+  <section class="index-group">
+    <h3 class="index-label">标签</h3>
+    <div class="index-chips">
+      
+      <button class="chip" type="button" data-filter-tag="历史" aria-pressed="false">
+        <span class="name">历史</span>
+        <span class="count">4</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="文字" aria-pressed="false">
+        <span class="name">文字</span>
+        <span class="count">2</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="Minecraft" aria-pressed="false">
+        <span class="name">Minecraft</span>
+        <span class="count">2</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="整合包" aria-pressed="false">
+        <span class="name">整合包</span>
+        <span class="count">2</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="江南文化" aria-pressed="false">
+        <span class="name">江南文化</span>
+        <span class="count">2</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="归档" aria-pressed="false">
+        <span class="name">归档</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="近代史" aria-pressed="false">
+        <span class="name">近代史</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="电影" aria-pressed="false">
+        <span class="name">电影</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="学习" aria-pressed="false">
+        <span class="name">学习</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="历史&amp;人文" aria-pressed="false">
+        <span class="name">历史&amp;人文</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="诗词" aria-pressed="false">
+        <span class="name">诗词</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="读书笔记" aria-pressed="false">
+        <span class="name">读书笔记</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="人民之春" aria-pressed="false">
+        <span class="name">人民之春</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="社会分层" aria-pressed="false">
+        <span class="name">社会分层</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="法国大革命" aria-pressed="false">
+        <span class="name">法国大革命</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="文化" aria-pressed="false">
+        <span class="name">文化</span>
+        <span class="count">1</span>
+      </button>
+      
+    </div>
+  </section>
+
+  <div class="index-panel-foot">
+    <button class="index-clear" type="button" data-filter-clear disabled>清除筛选</button>
+    <span class="index-count" data-filter-count aria-live="polite"></span>
+  </div>
+</aside>
+
+<div class="post-list" data-post-list>
+  
+  
+  
+  <article class="post-card" data-sheen
+    data-title="归档 | 过去写的文字"
+    data-categories="文学"
+    data-tags="归档||文字">
+    <header class="card-meta">
+      <time datetime="2025-01-31T16:00:00.000Z">2025.02.01</time>
+      
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span class="meta-cat">文学</span>
+      
+    </header>
+    <h2 class="card-title"><a href="/2025/02/01/achieve-article/">归档 | 过去写的文字</a></h2>
+    <p class="card-summary">
 过去写下的文字，有些散佚了，有些还存留着。我将它们重新整理，安置在作为归档。过去的很多文字都发布在了矿工茶馆，可惜茶馆舟沉，往日熙攘与光亮，也都如晨雾般静静消散了。这里，便也当作对那段时光、那个消逝的社区，一次安静的纪念吧。  
 
 诗词七律·暮春夜雨（2024.6.8）渔灯几点蒹葭浦，昨夜潇潇到四更。积水映星三四点，早蝉惊雨两三声。淡妆院寂片红落，白练江澄百舸争。莫问春归何去处，风亭月榭看新晴。  
-减字木兰花（2024.5.11）蓦然春暮，锦瑟映华谁与度？风絮悠悠，烟渺横
-      <a class="read-more" href="/2025/02/01/achieve-article/"> ... </a>
-    </div>
-    <div class="post-item-extra">
-      <div class="date">2025.02.01</div>
-      <div class="tags">
+减字木兰花（2024.5.11）蓦然春暮，锦瑟映华谁与度？风絮悠悠，烟渺横……</p>
+    <footer class="card-foot">
+      <div class="card-tags">
         
-        <div class="tag-item">归档</div>
+        <a class="tag" href="/tags/%E5%BD%92%E6%A1%A3/"># 归档</a>
         
-        <div class="tag-item">文字</div>
+        <a class="tag" href="/tags/%E6%96%87%E5%AD%97/"># 文字</a>
         
       </div>
-    </div>
-  </section>
+      <a class="read-more" href="/2025/02/01/achieve-article/">阅读全文<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+    </footer>
+  </article>
   
 </div>
 
+<p class="empty-hint" data-filter-empty hidden>没有找到符合条件的文章，试试清除筛选。</p>
 
-<div class="paginator">
-  <a class="extend prev" rel="prev" href="/">&lt;</a><a class="page-number" href="/">1</a><span class="page-number current">2</span>
-</div>
+
+<nav class="paginator" aria-label="分页">
+  <a class="extend prev" rel="prev" href="/">‹</a><a class="page-number" href="/">1</a><span class="page-number current">2</span>
+</nav>
+
+
 
   </main>
-  <footer class="footer">
-  
-  <span class="footer-line">Copyright © 2025-2026 MYUMOON. All rights reserved.</span>
-  
-  <span class="footer-line">Theme by <a href="https://github.com/rankangkang/hexo-theme-typo" target="_blank" rel="noopener noreferrer">TYPO</a> · Deployed on <a href="https://github.com/HaooooZhang/HaooooZhang.github.io" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-  <div class="footer-icons" aria-label="software links">
-    <a class="footer-icon" href="https://github.com/HaooooZhang" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-      <i class="fa-brands fa-github" aria-hidden="true"></i>
-    </a>
-    <a class="footer-icon" href="https://space.bilibili.com/290733281" target="_blank" rel="noopener noreferrer" aria-label="Bilibili" title="Bilibili">
-      <i class="fa-brands fa-bilibili" aria-hidden="true"></i>
-    </a>
-    <a class="footer-icon" href="https://x.com/Haoooo_Zhang" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
-      <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-    </a>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    
+    <p class="footer-line">Copyright © 2025-2026 MYUMOON. All rights reserved.</p>
+    
+    <p class="footer-line">Theme by <a href="https://github.com/rankangkang/hexo-theme-typo" target="_blank" rel="noopener noreferrer">TYPO</a> · Deployed on <a href="https://github.com/HaooooZhang/HaooooZhang.github.io" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    <div class="footer-icons" aria-label="社交链接">
+      <a class="footer-icon" href="https://github.com/HaooooZhang" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+      </a>
+      <a class="footer-icon" href="https://space.bilibili.com/290733281" target="_blank" rel="noopener noreferrer" aria-label="Bilibili" title="Bilibili">
+        <i class="fa-brands fa-bilibili" aria-hidden="true"></i>
+      </a>
+      <a class="footer-icon" href="https://x.com/Haoooo_Zhang" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+        <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+      </a>
+    </div>
   </div>
 </footer>
-  <button class="back-to-top" type="button" aria-label="Back to top" data-back-to-top>
-    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+
+
+  <button class="to-top" type="button" aria-label="回到顶部" data-to-top hidden>
+    <svg class="to-top-ring" viewBox="0 0 52 52" aria-hidden="true">
+      <circle class="ring-track" cx="26" cy="26" r="23"></circle>
+      <circle class="ring-bar" cx="26" cy="26" r="23"></circle>
+    </svg>
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
   </button>
+
   
 <script src="/js/theme.js"></script>
 

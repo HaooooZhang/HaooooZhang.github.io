@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
   <title>
     
     江南的拼图：周浦市镇的文化建构与近代化困境 丨
@@ -11,24 +11,44 @@
     浅月暮雨的魔法书 | Myumoon&#39;s Blog
   </title>
 
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var t = params.get("theme");
+        if (t !== "light" && t !== "dark") {
+          t = localStorage.getItem("myumoon-theme");
+        }
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (err) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
+  <meta content="#F5F7F8" id="meta-theme-color" name="theme-color" />
+  <meta content="Myumoon&#39;s Blog" name="description" />
+
   
   <link rel="shortcut icon" href="/source/icon.png">
   
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
   
-  <link id="theme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.css">
+  <link id="hljs-theme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.css">
   <script src="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
   
 
-  <!-- 字体 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   
 <link rel="stylesheet" href="/css/root.css">
@@ -41,39 +61,56 @@
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
+
 <body>
-  <header class="header">
-  <section class="header-container">
-    <div class="logo-wrap">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+  <div class="header-bar">
+    <a class="logo" href="/">浅月暮雨的魔法书</a>
+
+    <nav class="nav" aria-label="站点导航">
+      <ul class="nav-list">
+        
+        <li><a href="/archives">归档</a></li>
+        
+        <li><a href="/about">关于</a></li>
+        
+      </ul>
+    </nav>
+
+    <div class="header-actions">
       
-      <a class="logo" href="/">浅月暮雨的魔法书</a>
-    </div>
-    <ul class="nav">
-      
-      <li><a href="/archives">archives</a></li>
-      
-      <li><a href="/about">about</a></li>
-      
-    </ul>
-  </section>
-</header>
-  <main class="main">
-    <article class="post">
-  
-  <div class="post-title">江南的拼图：周浦市镇的文化建构与近代化困境</div>
-  <div class="post-meta">
-    <div class="date">2026 六月 5日</div>
-    <div class="tags">
-      
-      <div class="tag-item"><a href="/tags/%E5%8E%86%E5%8F%B2/">历史</a></div>
-      
-      <div class="tag-item"><a href="/tags/%E6%B1%9F%E5%8D%97%E6%96%87%E5%8C%96/">江南文化</a></div>
-      
-      <div class="tag-item"><a href="/tags/%E6%96%87%E5%8C%96/">文化</a></div>
-      
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式">
+        <i class="fa-regular fa-moon i-moon" aria-hidden="true"></i>
+        <i class="fa-regular fa-sun i-sun" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
-  
+</header>
+
+  <main class="main" id="main">
+    <article class="post">
+  <header class="post-head">
+    <div class="post-meta">
+      <time datetime="2026-06-04T16:00:00.000Z">2026 年 6 月 5 日</time>
+      
+      <span class="meta-dot" aria-hidden="true"></span>
+      <a class="meta-cat" href="/categories/%E6%96%87%E7%AB%A0/">文章</a>
+      
+    </div>
+    <h1 class="post-title">江南的拼图：周浦市镇的文化建构与近代化困境</h1>
+    
+    <div class="post-tags">
+      
+      <a class="tag" href="/tags/%E5%8E%86%E5%8F%B2/"># 历史</a>
+      
+      <a class="tag" href="/tags/%E6%B1%9F%E5%8D%97%E6%96%87%E5%8C%96/"># 江南文化</a>
+      
+      <a class="tag" href="/tags/%E6%96%87%E5%8C%96/"># 文化</a>
+      
+    </div>
+    
+  </header>
 
   <main class="post-content"><blockquote>
 <p>课程《江南诗文与文化》的课程论文。</p>
@@ -146,33 +183,42 @@
 <p>周浦的命运并非孤例，这也是广大江南市镇在近代化冲击下的共同文化困境。在江南有着大批与周浦相似的市镇，既受到现代性的辐射冲击，又没有成为现代都市的一部分。传统景观在战乱与近代化中支离破碎，文化精英在变革中试图维系地方认同。这些尝试，往往以牵强硬凑告终。江南文化面对的不仅是物质载体的消逝，而是整个传统社会结构的解体。当科举废止、年轻人涌向上海，再怎么拼接理想的文化景观，也无法唤回由地方士绅主导的文化秩序了。“周浦十景”的牵强，正是这种结构性困境的症候。从清代八景到民国十景，周浦文化景观的变迁所反映的，不仅是一座江南市镇的兴衰，更是江南文化从日常生活世界逐渐转化为历史记忆的过程。</p>
 <h2 id="参考文献"><a href="#参考文献" class="headerlink" title="参考文献"></a>参考文献</h2><p>[1]《周浦镇志》编纂领导小组. 周浦镇志[M]. 上海: 上海科学技术文献出版社, 1995.<br>[2] (清)金福曾等. 光绪南汇县志[M]. 识典古籍. 清光绪五年刻本. [2026-06-01]. <a target="_blank" rel="noopener" href="https://www.shidianguji.com/book/NLG312001071074">https://www.shidianguji.com/book/NLG312001071074</a>.<br>[3] (清)冯金伯等. 海曲诗抄[M]. 上海: 复旦大学出版社, 2018.<br>[4] (宋)杨潜. 云间志[M]. 识典古籍. [2026-06-01]. <a target="_blank" rel="noopener" href="https://www.shidianguji.com/book/CADAL02085645">https://www.shidianguji.com/book/CADAL02085645</a>.<br>[5] 薛振东等. 南汇县志[M]. 上海: 上海人民出版社, 1992.  </p>
 </main>
-
 </article>
 
 
 <script src="/js/highlight.js"></script>
 
+
   </main>
-  <footer class="footer">
-  
-  <span class="footer-line">Copyright © 2025-2026 MYUMOON. All rights reserved.</span>
-  
-  <span class="footer-line">Theme by <a href="https://github.com/rankangkang/hexo-theme-typo" target="_blank" rel="noopener noreferrer">TYPO</a> · Deployed on <a href="https://github.com/HaooooZhang/HaooooZhang.github.io" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-  <div class="footer-icons" aria-label="software links">
-    <a class="footer-icon" href="https://github.com/HaooooZhang" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-      <i class="fa-brands fa-github" aria-hidden="true"></i>
-    </a>
-    <a class="footer-icon" href="https://space.bilibili.com/290733281" target="_blank" rel="noopener noreferrer" aria-label="Bilibili" title="Bilibili">
-      <i class="fa-brands fa-bilibili" aria-hidden="true"></i>
-    </a>
-    <a class="footer-icon" href="https://x.com/Haoooo_Zhang" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
-      <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-    </a>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    
+    <p class="footer-line">Copyright © 2025-2026 MYUMOON. All rights reserved.</p>
+    
+    <p class="footer-line">Theme by <a href="https://github.com/rankangkang/hexo-theme-typo" target="_blank" rel="noopener noreferrer">TYPO</a> · Deployed on <a href="https://github.com/HaooooZhang/HaooooZhang.github.io" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    <div class="footer-icons" aria-label="社交链接">
+      <a class="footer-icon" href="https://github.com/HaooooZhang" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+      </a>
+      <a class="footer-icon" href="https://space.bilibili.com/290733281" target="_blank" rel="noopener noreferrer" aria-label="Bilibili" title="Bilibili">
+        <i class="fa-brands fa-bilibili" aria-hidden="true"></i>
+      </a>
+      <a class="footer-icon" href="https://x.com/Haoooo_Zhang" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+        <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+      </a>
+    </div>
   </div>
 </footer>
-  <button class="back-to-top" type="button" aria-label="Back to top" data-back-to-top>
-    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+
+
+  <button class="to-top" type="button" aria-label="回到顶部" data-to-top hidden>
+    <svg class="to-top-ring" viewBox="0 0 52 52" aria-hidden="true">
+      <circle class="ring-track" cx="26" cy="26" r="23"></circle>
+      <circle class="ring-bar" cx="26" cy="26" r="23"></circle>
+    </svg>
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
   </button>
+
   
 <script src="/js/theme.js"></script>
 

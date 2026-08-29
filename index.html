@@ -1,29 +1,49 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
   <title>
     
 
     浅月暮雨的魔法书 | Myumoon&#39;s Blog
   </title>
 
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var t = params.get("theme");
+        if (t !== "light" && t !== "dark") {
+          t = localStorage.getItem("myumoon-theme");
+        }
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (err) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
+  <meta content="#F5F7F8" id="meta-theme-color" name="theme-color" />
+  <meta content="Myumoon&#39;s Blog" name="description" />
+
   
   <link rel="shortcut icon" href="/source/icon.png">
   
 
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  
-
-  <!-- 字体 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   
 <link rel="stylesheet" href="/css/root.css">
@@ -36,394 +56,497 @@
 
 <meta name="generator" content="Hexo 7.3.0"></head>
 
+
 <body>
-  <header class="header">
-  <section class="header-container">
-    <div class="logo-wrap">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+  <div class="header-bar">
+    <a class="logo" href="/">浅月暮雨的魔法书</a>
+
+    <nav class="nav" aria-label="站点导航">
+      <ul class="nav-list">
+        
+        <li><a href="/archives">归档</a></li>
+        
+        <li><a href="/about">关于</a></li>
+        
+      </ul>
+    </nav>
+
+    <div class="header-actions">
       
-      <button class="index-toggle" type="button" aria-label="Toggle index" data-index-toggle aria-expanded="false">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      <button class="icon-btn" type="button" data-index-toggle aria-expanded="false" aria-controls="index-panel" aria-label="打开文章索引与筛选">
+        <i class="fa-solid fa-sliders" aria-hidden="true"></i>
       </button>
       
-      <a class="logo" href="/">浅月暮雨的魔法书</a>
-    </div>
-    <ul class="nav">
-      
-      <li><a href="/archives">archives</a></li>
-      
-      <li><a href="/about">about</a></li>
-      
-    </ul>
-  </section>
-</header>
-  <main class="main">
-    <aside class="side-index" data-side-index>
-  <div class="side-index-inner">
-    <section class="side-index-section">
-      <div class="side-index-title">搜索</div>
-      <input class="side-index-search" type="search" placeholder="搜索标题..." data-filter-title />
-    </section>
-
-    <section class="side-index-section">
-      <div class="side-index-title">分类</div>
-      <div class="side-index-category-list">
-        
-        
-        <button class="side-index-category" type="button" data-filter-category="文学">
-          <i class="fa-solid fa-folder" aria-hidden="true"></i>
-          <span class="name">文学</span>
-          <span class="count">2</span>
-        </button>
-        
-        
-        <button class="side-index-category" type="button" data-filter-category="文章">
-          <i class="fa-solid fa-folder" aria-hidden="true"></i>
-          <span class="name">文章</span>
-          <span class="count">7</span>
-        </button>
-        
-        
-        <button class="side-index-category" type="button" data-filter-category="笔记">
-          <i class="fa-solid fa-folder" aria-hidden="true"></i>
-          <span class="name">笔记</span>
-          <span class="count">1</span>
-        </button>
-        
-      </div>
-    </section>
-
-    <section class="side-index-section">
-      <div class="side-index-title">标签</div>
-      <div class="side-index-tag-list">
-        
-        <button class="side-index-tag" type="button" data-filter-tag="历史">
-          <span class="name">历史</span>
-          <span class="count">4</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="文字">
-          <span class="name">文字</span>
-          <span class="count">2</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="江南文化">
-          <span class="name">江南文化</span>
-          <span class="count">2</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="Minecraft">
-          <span class="name">Minecraft</span>
-          <span class="count">2</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="整合包">
-          <span class="name">整合包</span>
-          <span class="count">2</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="归档">
-          <span class="name">归档</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="近代史">
-          <span class="name">近代史</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="电影">
-          <span class="name">电影</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="诗词">
-          <span class="name">诗词</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="学习">
-          <span class="name">学习</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="历史&amp;人文">
-          <span class="name">历史&amp;人文</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="社会分层">
-          <span class="name">社会分层</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="法国大革命">
-          <span class="name">法国大革命</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="文化">
-          <span class="name">文化</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="读书笔记">
-          <span class="name">读书笔记</span>
-          <span class="count">1</span>
-        </button>
-        
-        <button class="side-index-tag" type="button" data-filter-tag="人民之春">
-          <span class="name">人民之春</span>
-          <span class="count">1</span>
-        </button>
-        
-      </div>
-    </section>
-
-    <div class="side-index-footer">
-      <button class="side-index-clear" type="button" data-filter-clear>清除筛选</button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式">
+        <i class="fa-regular fa-moon i-moon" aria-hidden="true"></i>
+        <i class="fa-regular fa-sun i-sun" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
-</aside>
-<div class="side-index-mask" data-index-mask></div>
+</header>
 
-<div class="post-list">
-  
-  <section class="post-item" data-title="破碎的江南：周浦八景诗词下的传统江南景观书写与近代化困境" data-categories="文章" data-tags="近代史||历史||江南文化">
-    <a class="post-item-title" href="/2026/07/01/broken_jiangnan/">破碎的江南：周浦八景诗词下的传统江南景观书写与近代化困境</a>
-    <div class="post-item-summary">
+  <main class="main" id="main">
+    <aside class="index-panel" id="index-panel" data-index-panel aria-label="文章索引与筛选">
+  <div class="index-search">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" placeholder="搜索文章标题…" aria-label="搜索文章标题" autocomplete="off" data-filter-title />
+  </div>
+
+  <section class="index-group">
+    <h3 class="index-label">分类</h3>
+    <div class="index-chips">
       
+      <button class="chip" type="button" data-filter-category="文学" aria-pressed="false">
+        <span class="name">文学</span>
+        <span class="count">2</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-category="文章" aria-pressed="false">
+        <span class="name">文章</span>
+        <span class="count">7</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-category="笔记" aria-pressed="false">
+        <span class="name">笔记</span>
+        <span class="count">1</span>
+      </button>
+      
+    </div>
+  </section>
+
+  <section class="index-group">
+    <h3 class="index-label">标签</h3>
+    <div class="index-chips">
+      
+      <button class="chip" type="button" data-filter-tag="历史" aria-pressed="false">
+        <span class="name">历史</span>
+        <span class="count">4</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="文字" aria-pressed="false">
+        <span class="name">文字</span>
+        <span class="count">2</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="Minecraft" aria-pressed="false">
+        <span class="name">Minecraft</span>
+        <span class="count">2</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="整合包" aria-pressed="false">
+        <span class="name">整合包</span>
+        <span class="count">2</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="江南文化" aria-pressed="false">
+        <span class="name">江南文化</span>
+        <span class="count">2</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="归档" aria-pressed="false">
+        <span class="name">归档</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="近代史" aria-pressed="false">
+        <span class="name">近代史</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="电影" aria-pressed="false">
+        <span class="name">电影</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="学习" aria-pressed="false">
+        <span class="name">学习</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="历史&amp;人文" aria-pressed="false">
+        <span class="name">历史&amp;人文</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="诗词" aria-pressed="false">
+        <span class="name">诗词</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="读书笔记" aria-pressed="false">
+        <span class="name">读书笔记</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="人民之春" aria-pressed="false">
+        <span class="name">人民之春</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="社会分层" aria-pressed="false">
+        <span class="name">社会分层</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="法国大革命" aria-pressed="false">
+        <span class="name">法国大革命</span>
+        <span class="count">1</span>
+      </button>
+      
+      <button class="chip" type="button" data-filter-tag="文化" aria-pressed="false">
+        <span class="name">文化</span>
+        <span class="count">1</span>
+      </button>
+      
+    </div>
+  </section>
+
+  <div class="index-panel-foot">
+    <button class="index-clear" type="button" data-filter-clear disabled>清除筛选</button>
+    <span class="index-count" data-filter-count aria-live="polite"></span>
+  </div>
+</aside>
+
+<div class="post-list" data-post-list>
+  
+  
+  
+  <article class="post-card" data-sheen
+    data-title="破碎的江南：周浦八景诗词下的传统江南景观书写与近代化困境"
+    data-categories="文章"
+    data-tags="近代史||历史||江南文化">
+    <header class="card-meta">
+      <time datetime="2026-06-30T16:00:00.000Z">2026.07.01</time>
+      
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span class="meta-cat">文章</span>
+      
+    </header>
+    <h2 class="card-title"><a href="/2026/07/01/broken_jiangnan/">破碎的江南：周浦八景诗词下的传统江南景观书写与近代化困境</a></h2>
+    <p class="card-summary">
 课程《写作与沟通B》的课程论文，主题为诗歌中的地理。
 
-摘要：八景文化是中国传统文人将地理空间转化为诗意景观的核心实践。本文以清代江南市镇周浦的“周浦八景”及其民国续编“周浦十景”为中心，考察八景诗词如何通过命名行为建构理想化的江南景观，以及这一景观体系在近代化冲击下的演变与困境，为理解江南市镇的近代化困境与当代文化重构提供一种历史视角。清初周浦八景通过对古寺、古墓、古桥、松梅等意象的选择性拼贴，刻意遮蔽了周浦作为商业市镇的现实景观，建构了一套符合文人审美期待的理想江南图景
-      <a class="read-more" href="/2026/07/01/broken_jiangnan/"> ... </a>
-    </div>
-    <div class="post-item-extra">
-      <div class="date">2026.07.01</div>
-      <div class="tags">
+摘要：八景文化是中国传统文人将地理空间转化为诗意景观的核心实践。本文以清代江南市镇周浦的“周浦八景”及其民国续编“周浦十景”为中心，考察八景诗词如何通过命名行为建构理想化的江南景观，以及这一景观体系在近代化冲击下的演变与困境，为理解江南市镇的近代化困境与当代文化重构提供一种历史视角。清初周浦八景通过对古寺、古墓、古桥、松梅等意象的选择性拼贴，刻意遮蔽了周浦作为商业市镇的现实景观，建构了一套符合文人审美期待的理想江南图景……</p>
+    <footer class="card-foot">
+      <div class="card-tags">
         
-        <div class="tag-item">近代史</div>
+        <a class="tag" href="/tags/%E8%BF%91%E4%BB%A3%E5%8F%B2/"># 近代史</a>
         
-        <div class="tag-item">历史</div>
+        <a class="tag" href="/tags/%E5%8E%86%E5%8F%B2/"># 历史</a>
         
-        <div class="tag-item">江南文化</div>
+        <a class="tag" href="/tags/%E6%B1%9F%E5%8D%97%E6%96%87%E5%8C%96/"># 江南文化</a>
         
       </div>
-    </div>
-  </section>
+      <a class="read-more" href="/2026/07/01/broken_jiangnan/">阅读全文<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+    </footer>
+  </article>
   
-  <section class="post-item" data-title="从身份秩序到阶级结构：以法国大革命为中心的社会分层变迁学习" data-categories="文章" data-tags="历史||社会分层||法国大革命">
-    <a class="post-item-title" href="/2026/06/16/the-french-revolution/">从身份秩序到阶级结构：以法国大革命为中心的社会分层变迁学习</a>
-    <div class="post-item-summary">
+  
+  
+  <article class="post-card" data-sheen
+    data-title="从身份秩序到阶级结构：以法国大革命为中心的社会分层变迁学习"
+    data-categories="文章"
+    data-tags="历史||社会分层||法国大革命">
+    <header class="card-meta">
+      <time datetime="2026-06-15T16:00:00.000Z">2026.06.16</time>
       
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span class="meta-cat">文章</span>
+      
+    </header>
+    <h2 class="card-title"><a href="/2026/06/16/the-french-revolution/">从身份秩序到阶级结构：以法国大革命为中心的社会分层变迁学习</a></h2>
+    <p class="card-summary">
 通识课《社会学思维》的课程论文
 
-摘要：本文以社会分层理论为框架，分析阶层秩序如何通过文化、宗教与制度机制被自然化，并在经济结构变化中发生重构。以法国1789年大革命、1848年革命与1871年巴黎公社为案例，探讨从身份型等级秩序向现代阶级结构转型的过程。学习发现，社会不平等的稳定依赖于经济权力、政治权利与身份承认的匹配，当三者发生结构性错位时，旧秩序便会松动并最终重构。法国革命历史表明，阶层变迁本质上是结构性矛盾不断积累与重新调整的过程。关键词：社会分层；法国大革命；身份
-      <a class="read-more" href="/2026/06/16/the-french-revolution/"> ... </a>
-    </div>
-    <div class="post-item-extra">
-      <div class="date">2026.06.16</div>
-      <div class="tags">
+摘要：本文以社会分层理论为框架，分析阶层秩序如何通过文化、宗教与制度机制被自然化，并在经济结构变化中发生重构。以法国1789年大革命、1848年革命与1871年巴黎公社为案例，探讨从身份型等级秩序向现代阶级结构转型的过程。学习发现，社会不平等的稳定依赖于经济权力、政治权利与身份承认的匹配，当三者发生结构性错位时，旧秩序便会松动并最终重构。法国革命历史表明，阶层变迁本质上是结构性矛盾不断积累与重新调整的过程。关键词：社会分层；法国大革命；身份……</p>
+    <footer class="card-foot">
+      <div class="card-tags">
         
-        <div class="tag-item">历史</div>
+        <a class="tag" href="/tags/%E5%8E%86%E5%8F%B2/"># 历史</a>
         
-        <div class="tag-item">社会分层</div>
+        <a class="tag" href="/tags/%E7%A4%BE%E4%BC%9A%E5%88%86%E5%B1%82/"># 社会分层</a>
         
-        <div class="tag-item">法国大革命</div>
+        <a class="tag" href="/tags/%E6%B3%95%E5%9B%BD%E5%A4%A7%E9%9D%A9%E5%91%BD/"># 法国大革命</a>
         
       </div>
-    </div>
-  </section>
+      <a class="read-more" href="/2026/06/16/the-french-revolution/">阅读全文<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+    </footer>
+  </article>
   
-  <section class="post-item" data-title="江南的拼图：周浦市镇的文化建构与近代化困境" data-categories="文章" data-tags="历史||江南文化||文化">
-    <a class="post-item-title" href="/2026/06/05/zhoupu-puzzle-of-jiangnan/">江南的拼图：周浦市镇的文化建构与近代化困境</a>
-    <div class="post-item-summary">
+  
+  
+  <article class="post-card" data-sheen
+    data-title="江南的拼图：周浦市镇的文化建构与近代化困境"
+    data-categories="文章"
+    data-tags="历史||江南文化||文化">
+    <header class="card-meta">
+      <time datetime="2026-06-04T16:00:00.000Z">2026.06.05</time>
       
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span class="meta-cat">文章</span>
+      
+    </header>
+    <h2 class="card-title"><a href="/2026/06/05/zhoupu-puzzle-of-jiangnan/">江南的拼图：周浦市镇的文化建构与近代化困境</a></h2>
+    <p class="card-summary">
 课程《江南诗文与文化》的课程论文。
 
-周浦是浦东一个典型的江南市镇。它曾凭借盐运与漕运之利，被誉为“浦东第一镇”和“小上海”。周浦的繁荣始终依赖水运网络与商品粮棉经济，其经济形态是典型的江南市镇模式；而地方文人通过周浦八景书写，将周浦拼接为一个超越地方经验的理想江南图景。而在战乱与近代化进程中，理想江南文化的物质载体与文化基础受到冲击，折射出江南市镇共有的在近代化进程中的结构化困境与文化焦虑：传统社会结构开始解体，而现代化城市尚未建立，形成了不稳定的文化真空。本文从历史演变
-      <a class="read-more" href="/2026/06/05/zhoupu-puzzle-of-jiangnan/"> ... </a>
-    </div>
-    <div class="post-item-extra">
-      <div class="date">2026.06.05</div>
-      <div class="tags">
+周浦是浦东一个典型的江南市镇。它曾凭借盐运与漕运之利，被誉为“浦东第一镇”和“小上海”。周浦的繁荣始终依赖水运网络与商品粮棉经济，其经济形态是典型的江南市镇模式；而地方文人通过周浦八景书写，将周浦拼接为一个超越地方经验的理想江南图景。而在战乱与近代化进程中，理想江南文化的物质载体与文化基础受到冲击，折射出江南市镇共有的在近代化进程中的结构化困境与文化焦虑：传统社会结构开始解体，而现代化城市尚未建立，形成了不稳定的文化真空。本文从历史演变……</p>
+    <footer class="card-foot">
+      <div class="card-tags">
         
-        <div class="tag-item">历史</div>
+        <a class="tag" href="/tags/%E5%8E%86%E5%8F%B2/"># 历史</a>
         
-        <div class="tag-item">江南文化</div>
+        <a class="tag" href="/tags/%E6%B1%9F%E5%8D%97%E6%96%87%E5%8C%96/"># 江南文化</a>
         
-        <div class="tag-item">文化</div>
+        <a class="tag" href="/tags/%E6%96%87%E5%8C%96/"># 文化</a>
         
       </div>
-    </div>
-  </section>
+      <a class="read-more" href="/2026/06/05/zhoupu-puzzle-of-jiangnan/">阅读全文<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+    </footer>
+  </article>
   
-  <section class="post-item" data-title="人民之春：法兰西二月革命始末归因分析 —— 罗杰·普赖斯 《1848 年欧洲革命》读书笔记" data-categories="文章" data-tags="历史||读书笔记||人民之春">
-    <a class="post-item-title" href="/2026/05/18/springtime-of-people-france/">人民之春：法兰西二月革命始末归因分析 —— 罗杰·普赖斯 《1848 年欧洲革命》读书笔记</a>
-    <div class="post-item-summary">
+  
+  
+  <article class="post-card" data-sheen
+    data-title="人民之春：法兰西二月革命始末归因分析 —— 罗杰·普赖斯 《1848 年欧洲革命》读书笔记"
+    data-categories="文章"
+    data-tags="历史||读书笔记||人民之春">
+    <header class="card-meta">
+      <time datetime="2026-05-17T16:00:00.000Z">2026.05.18</time>
       
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span class="meta-cat">文章</span>
+      
+    </header>
+    <h2 class="card-title"><a href="/2026/05/18/springtime-of-people-france/">人民之春：法兰西二月革命始末归因分析 —— 罗杰·普赖斯 《1848 年欧洲革命》读书笔记</a></h2>
+    <p class="card-summary">
 课程《全球史》的期中作业，罗杰·普赖斯的《1848年欧洲革命》读书笔记。
 
-1848 年欧洲革命，亦或被称之为“人民之春”，是近代欧洲历史上一次空前的革命运动。在短短数月内，它从根本上改变了欧洲大陆的政治和社会秩序，对现代国家的形成产生了至关重要的影响。法国二月革命在一连串剧变中扮演了点火者的角色，而其爆发却颇具偶然性——一次失败的宴会请愿，却在短短数日内推翻了路易·菲利普与七月王朝，建立了法兰西第二共和国。在罗杰·普赖斯的《1848 年欧洲革命》中，并没有把这一系列事件描
-      <a class="read-more" href="/2026/05/18/springtime-of-people-france/"> ... </a>
-    </div>
-    <div class="post-item-extra">
-      <div class="date">2026.05.18</div>
-      <div class="tags">
+1848 年欧洲革命，亦或被称之为“人民之春”，是近代欧洲历史上一次空前的革命运动。在短短数月内，它从根本上改变了欧洲大陆的政治和社会秩序，对现代国家的形成产生了至关重要的影响。法国二月革命在一连串剧变中扮演了点火者的角色，而其爆发却颇具偶然性——一次失败的宴会请愿，却在短短数日内推翻了路易·菲利普与七月王朝，建立了法兰西第二共和国。在罗杰·普赖斯的《1848 年欧洲革命》中，并没有把这一系列事件描……</p>
+    <footer class="card-foot">
+      <div class="card-tags">
         
-        <div class="tag-item">历史</div>
+        <a class="tag" href="/tags/%E5%8E%86%E5%8F%B2/"># 历史</a>
         
-        <div class="tag-item">读书笔记</div>
+        <a class="tag" href="/tags/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/"># 读书笔记</a>
         
-        <div class="tag-item">人民之春</div>
+        <a class="tag" href="/tags/%E4%BA%BA%E6%B0%91%E4%B9%8B%E6%98%A5/"># 人民之春</a>
         
       </div>
-    </div>
-  </section>
+      <a class="read-more" href="/2026/05/18/springtime-of-people-france/">阅读全文<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+    </footer>
+  </article>
   
-  <section class="post-item" data-title="暮秋" data-categories="文学" data-tags="文字||诗词">
-    <a class="post-item-title" href="/2026/04/22/poem-late-autumn/">暮秋</a>
-    <div class="post-item-summary">
-      雀鸟不知花作尘，枯枝空绕怨秋频。残阳犹恋归帆远，裁得余晖半壁春。
-
-      <a class="read-more" href="/2026/04/22/poem-late-autumn/"> ... </a>
-    </div>
-    <div class="post-item-extra">
-      <div class="date">2026.04.22</div>
-      <div class="tags">
-        
-        <div class="tag-item">文字</div>
-        
-        <div class="tag-item">诗词</div>
-        
-      </div>
-    </div>
-  </section>
   
-  <section class="post-item" data-title="上海上海" data-categories="笔记" data-tags="电影">
-    <a class="post-item-title" href="/2026/03/30/i-wish-i-knew/">上海上海</a>
-    <div class="post-item-summary">
+  
+  <article class="post-card" data-sheen
+    data-title="暮秋"
+    data-categories="文学"
+    data-tags="文字||诗词">
+    <header class="card-meta">
+      <time datetime="2026-04-21T16:00:00.000Z">2026.04.22</time>
       
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span class="meta-cat">文学</span>
+      
+    </header>
+    <h2 class="card-title"><a href="/2026/04/22/poem-late-autumn/">暮秋</a></h2>
+    <p class="card-summary">雀鸟不知花作尘，枯枝空绕怨秋频。残阳犹恋归帆远，裁得余晖半壁春。
+</p>
+    <footer class="card-foot">
+      <div class="card-tags">
+        
+        <a class="tag" href="/tags/%E6%96%87%E5%AD%97/"># 文字</a>
+        
+        <a class="tag" href="/tags/%E8%AF%97%E8%AF%8D/"># 诗词</a>
+        
+      </div>
+      <a class="read-more" href="/2026/04/22/poem-late-autumn/">阅读全文<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+    </footer>
+  </article>
+  
+  
+  
+  <article class="post-card" data-sheen
+    data-title="上海上海"
+    data-categories="笔记"
+    data-tags="电影">
+    <header class="card-meta">
+      <time datetime="2026-03-29T16:00:00.000Z">2026.03.30</time>
+      
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span class="meta-cat">笔记</span>
+      
+    </header>
+    <h2 class="card-title"><a href="/2026/03/30/i-wish-i-knew/">上海上海</a></h2>
+    <p class="card-summary">
 通识课《广告与社会》的平时作业，贾樟柯电影《海上传奇》的影评。
 
 上海是什么？这个问题我想了很久，始终没有答案。看完贾樟柯的《海上传奇》，它的英文名叫I Wish I Knew——但愿我知道。原来拍了两个多小时纪录片的导演，也没有找到答案。那我就放心了。  
-《海上传奇》里站着数十位讲述者。他们本身便是传奇或是传奇之后。对于上海而言，他们就是历史本身。曾国藩、杜月笙……直到韩寒，这些被反复念叨的名字，共同构成了人们想象中的繁华而先锋的上海。口述史是碎片化的。如果不熟悉上海的
-      <a class="read-more" href="/2026/03/30/i-wish-i-knew/"> ... </a>
-    </div>
-    <div class="post-item-extra">
-      <div class="date">2026.03.30</div>
-      <div class="tags">
+《海上传奇》里站着数十位讲述者。他们本身便是传奇或是传奇之后。对于上海而言，他们就是历史本身。曾国藩、杜月笙……直到韩寒，这些被反复念叨的名字，共同构成了人们想象中的繁华而先锋的上海。口述史是碎片化的。如果不熟悉上海的……</p>
+    <footer class="card-foot">
+      <div class="card-tags">
         
-        <div class="tag-item">电影</div>
+        <a class="tag" href="/tags/%E7%94%B5%E5%BD%B1/"># 电影</a>
         
       </div>
-    </div>
-  </section>
+      <a class="read-more" href="/2026/03/30/i-wish-i-knew/">阅读全文<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+    </footer>
+  </article>
   
-  <section class="post-item" data-title="Minecraft 付费整合包，真的违规吗？" data-categories="文章" data-tags="Minecraft||整合包">
-    <a class="post-item-title" href="/2026/03/23/paid-modpack/">Minecraft 付费整合包，真的违规吗？</a>
-    <div class="post-item-summary">
-      在 Minecraft 社区中，整合包收费一直以来是个备受争议的话题。在付费整合包的评论区里，总会引发激烈的讨论——有些人认为“作者付出劳动凭什么不能收费”，而另一方则坚持“拿别人的模组卖钱就是盗版贩子”的观点。那么，这个问题的核心到底是什么？整合包收费，到底违不违规？今天，我想基于我自己的思考，和大家谈谈这个话题。
+  
+  
+  <article class="post-card" data-sheen
+    data-title="Minecraft 付费整合包，真的违规吗？"
+    data-categories="文章"
+    data-tags="Minecraft||整合包">
+    <header class="card-meta">
+      <time datetime="2026-03-22T16:00:00.000Z">2026.03.23</time>
+      
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span class="meta-cat">文章</span>
+      
+    </header>
+    <h2 class="card-title"><a href="/2026/03/23/paid-modpack/">Minecraft 付费整合包，真的违规吗？</a></h2>
+    <p class="card-summary">在 Minecraft 社区中，整合包收费一直以来是个备受争议的话题。在付费整合包的评论区里，总会引发激烈的讨论——有些人认为“作者付出劳动凭什么不能收费”，而另一方则坚持“拿别人的模组卖钱就是盗版贩子”的观点。那么，这个问题的核心到底是什么？整合包收费，到底违不违规？今天，我想基于我自己的思考，和大家谈谈这个话题。
 付费整合包真的违规吗？先说结论：在法理上，付费整合包并不违规。
 要理解这一点，我们得先搞清楚，为什么模组不能够收费。让我们看看 Minecraft EULA：
-
-      <a class="read-more" href="/2026/03/23/paid-modpack/"> ... </a>
-    </div>
-    <div class="post-item-extra">
-      <div class="date">2026.03.23</div>
-      <div class="tags">
+……</p>
+    <footer class="card-foot">
+      <div class="card-tags">
         
-        <div class="tag-item">Minecraft</div>
+        <a class="tag" href="/tags/Minecraft/"># Minecraft</a>
         
-        <div class="tag-item">整合包</div>
+        <a class="tag" href="/tags/%E6%95%B4%E5%90%88%E5%8C%85/"># 整合包</a>
         
       </div>
-    </div>
-  </section>
+      <a class="read-more" href="/2026/03/23/paid-modpack/">阅读全文<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+    </footer>
+  </article>
   
-  <section class="post-item" data-title="明朝内阁制度的形成与沿革" data-categories="文章" data-tags="学习||历史&amp;人文">
-    <a class="post-item-title" href="/2025/12/30/ming-cabinet/">明朝内阁制度的形成与沿革</a>
-    <div class="post-item-summary">
+  
+  
+  <article class="post-card" data-sheen
+    data-title="明朝内阁制度的形成与沿革"
+    data-categories="文章"
+    data-tags="学习||历史&amp;人文">
+    <header class="card-meta">
+      <time datetime="2025-12-29T16:00:00.000Z">2025.12.30</time>
       
-明朝的中央政治制度“沿汉、唐之旧”，并在实际运作中逐渐形成独特的特征。在洪武十三年，明太祖朱元璋以“谋不轨”之罪诛杀左丞相胡惟庸，并以此为契机罢黜中书省，废除了自秦以来延续千年的丞相制度。朱元璋将中书省的事务划分给六部尚书掌管，并直接对皇帝负责，使中央权力空前集中于皇帝之手。然而，明朝“东起朝鲜，西据吐番，南包安南，北距大碛”，幅员辽阔，政务浩繁，皇帝难以独揽全部事务。因此，在明朝后继皇帝的执政中，逐步形成了独特的内阁制度。内阁制度是皇权高度集中的产物，围绕着皇权的需要不断
-      <a class="read-more" href="/2025/12/30/ming-cabinet/"> ... </a>
-    </div>
-    <div class="post-item-extra">
-      <div class="date">2025.12.30</div>
-      <div class="tags">
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span class="meta-cat">文章</span>
+      
+    </header>
+    <h2 class="card-title"><a href="/2025/12/30/ming-cabinet/">明朝内阁制度的形成与沿革</a></h2>
+    <p class="card-summary">
+明朝的中央政治制度“沿汉、唐之旧”，并在实际运作中逐渐形成独特的特征。在洪武十三年，明太祖朱元璋以“谋不轨”之罪诛杀左丞相胡惟庸，并以此为契机罢黜中书省，废除了自秦以来延续千年的丞相制度。朱元璋将中书省的事务划分给六部尚书掌管，并直接对皇帝负责，使中央权力空前集中于皇帝之手。然而，明朝“东起朝鲜，西据吐番，南包安南，北距大碛”，幅员辽阔，政务浩繁，皇帝难以独揽全部事务。因此，在明朝后继皇帝的执政中，逐步形成了独特的内阁制度。内阁制度是皇权高度集中的产物，围绕着皇权的需要不断……</p>
+    <footer class="card-foot">
+      <div class="card-tags">
         
-        <div class="tag-item">学习</div>
+        <a class="tag" href="/tags/%E5%AD%A6%E4%B9%A0/"># 学习</a>
         
-        <div class="tag-item">历史&人文</div>
+        <a class="tag" href="/tags/%E5%8E%86%E5%8F%B2-%E4%BA%BA%E6%96%87/"># 历史&amp;人文</a>
         
       </div>
-    </div>
-  </section>
+      <a class="read-more" href="/2025/12/30/ming-cabinet/">阅读全文<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+    </footer>
+  </article>
   
-  <section class="post-item" data-title="Core³ 三维 | 一种更加合理的整合包分类方法" data-categories="文章" data-tags="Minecraft||整合包">
-    <a class="post-item-title" href="/2025/08/19/core-cube/">Core³ 三维 | 一种更加合理的整合包分类方法</a>
-    <div class="post-item-summary">
-      想象一个这样的场景：
+  
+  
+  <article class="post-card" data-sheen
+    data-title="Core³ 三维 | 一种更加合理的整合包分类方法"
+    data-categories="文章"
+    data-tags="Minecraft||整合包">
+    <header class="card-meta">
+      <time datetime="2025-08-18T16:00:00.000Z">2025.08.19</time>
+      
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span class="meta-cat">文章</span>
+      
+    </header>
+    <h2 class="card-title"><a href="/2025/08/19/core-cube/">Core³ 三维 | 一种更加合理的整合包分类方法</a></h2>
+    <p class="card-summary">想象一个这样的场景：
 
 暮色森林：你是什么模组？模拟殖民地：我是冒险模组。暮色森林：你又是什么模组？MineFortress RTS：我也是冒险模组。暮色森林：你是冒险模组，你也是冒险模组，那我是什么模组？
 
-觉得眼熟？这样的场景每时每刻都在上演。我们习惯了使用“冒险”、“科技”、“魔法”、“农业”这些基于主题的标签来给模组分类。但是，这些标签只是描绘了模组的外在——这是一个魔法风味模组，有着架空的世界观——却忽视了驱动玩家体验的核心引擎：玩法本身。在同一个魔法标签下，既有着
-      <a class="read-more" href="/2025/08/19/core-cube/"> ... </a>
-    </div>
-    <div class="post-item-extra">
-      <div class="date">2025.08.19</div>
-      <div class="tags">
+觉得眼熟？这样的场景每时每刻都在上演。我们习惯了使用“冒险”、“科技”、“魔法”、“农业”这些基于主题的标签来给模组分类。但是，这些标签只是描绘了模组的外在——这是一个魔法风味模组，有着架空的世界观——却忽视了驱动玩家体验的核心引擎：玩法本身。在同一个魔法标签下，既有着……</p>
+    <footer class="card-foot">
+      <div class="card-tags">
         
-        <div class="tag-item">Minecraft</div>
+        <a class="tag" href="/tags/Minecraft/"># Minecraft</a>
         
-        <div class="tag-item">整合包</div>
+        <a class="tag" href="/tags/%E6%95%B4%E5%90%88%E5%8C%85/"># 整合包</a>
         
       </div>
-    </div>
-  </section>
+      <a class="read-more" href="/2025/08/19/core-cube/">阅读全文<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+    </footer>
+  </article>
   
-  <section class="post-item" data-title="新开始" data-categories="" data-tags="">
-    <a class="post-item-title" href="/2025/06/13/starter/">新开始</a>
-    <div class="post-item-summary">
-      你好，这里是暮雨，第一次见面！
-
-      <a class="read-more" href="/2025/06/13/starter/"> ... </a>
-    </div>
-    <div class="post-item-extra">
-      <div class="date">2025.06.13</div>
-      <div class="tags">
+  
+  
+  <article class="post-card" data-sheen
+    data-title="新开始"
+    data-categories=""
+    data-tags="">
+    <header class="card-meta">
+      <time datetime="2025-06-12T16:00:00.000Z">2025.06.13</time>
+      
+    </header>
+    <h2 class="card-title"><a href="/2025/06/13/starter/">新开始</a></h2>
+    <p class="card-summary">你好，这里是暮雨，第一次见面！
+</p>
+    <footer class="card-foot">
+      <div class="card-tags">
         
       </div>
-    </div>
-  </section>
+      <a class="read-more" href="/2025/06/13/starter/">阅读全文<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
+    </footer>
+  </article>
   
 </div>
 
+<p class="empty-hint" data-filter-empty hidden>没有找到符合条件的文章，试试清除筛选。</p>
 
-<div class="paginator">
-  <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="extend next" rel="next" href="/page/2/">&gt;</a>
-</div>
+
+<nav class="paginator" aria-label="分页">
+  <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="extend next" rel="next" href="/page/2/">›</a>
+</nav>
+
+
 
   </main>
-  <footer class="footer">
-  
-  <span class="footer-line">Copyright © 2025-2026 MYUMOON. All rights reserved.</span>
-  
-  <span class="footer-line">Theme by <a href="https://github.com/rankangkang/hexo-theme-typo" target="_blank" rel="noopener noreferrer">TYPO</a> · Deployed on <a href="https://github.com/HaooooZhang/HaooooZhang.github.io" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-  <div class="footer-icons" aria-label="software links">
-    <a class="footer-icon" href="https://github.com/HaooooZhang" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-      <i class="fa-brands fa-github" aria-hidden="true"></i>
-    </a>
-    <a class="footer-icon" href="https://space.bilibili.com/290733281" target="_blank" rel="noopener noreferrer" aria-label="Bilibili" title="Bilibili">
-      <i class="fa-brands fa-bilibili" aria-hidden="true"></i>
-    </a>
-    <a class="footer-icon" href="https://x.com/Haoooo_Zhang" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
-      <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-    </a>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    
+    <p class="footer-line">Copyright © 2025-2026 MYUMOON. All rights reserved.</p>
+    
+    <p class="footer-line">Theme by <a href="https://github.com/rankangkang/hexo-theme-typo" target="_blank" rel="noopener noreferrer">TYPO</a> · Deployed on <a href="https://github.com/HaooooZhang/HaooooZhang.github.io" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    <div class="footer-icons" aria-label="社交链接">
+      <a class="footer-icon" href="https://github.com/HaooooZhang" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+      </a>
+      <a class="footer-icon" href="https://space.bilibili.com/290733281" target="_blank" rel="noopener noreferrer" aria-label="Bilibili" title="Bilibili">
+        <i class="fa-brands fa-bilibili" aria-hidden="true"></i>
+      </a>
+      <a class="footer-icon" href="https://x.com/Haoooo_Zhang" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+        <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+      </a>
+    </div>
   </div>
 </footer>
-  <button class="back-to-top" type="button" aria-label="Back to top" data-back-to-top>
-    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+
+
+  <button class="to-top" type="button" aria-label="回到顶部" data-to-top hidden>
+    <svg class="to-top-ring" viewBox="0 0 52 52" aria-hidden="true">
+      <circle class="ring-track" cx="26" cy="26" r="23"></circle>
+      <circle class="ring-bar" cx="26" cy="26" r="23"></circle>
+    </svg>
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
   </button>
+
   
 <script src="/js/theme.js"></script>
 
