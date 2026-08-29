@@ -467,6 +467,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .post-list.is-filtered .post-card {
+    animation: none;
+  }
+
   .post-card,
   .year-group,
   .filter-plate,

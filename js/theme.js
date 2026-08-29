@@ -186,8 +186,22 @@
     const clearButton = panel.querySelector("[data-filter-clear]");
     const countLabel = panel.querySelector("[data-filter-count]");
     const emptyHint = document.querySelector("[data-filter-empty]");
+    const postList = document.querySelector("[data-post-list]");
+    const paginator = document.querySelector(".paginator");
     const categoryButtons = Array.from(panel.querySelectorAll("[data-filter-category]"));
     const tagButtons = Array.from(panel.querySelectorAll("[data-filter-tag]"));
+
+    const allPosts = (() => {
+      const data = document.getElementById("all-posts-data");
+      if (!data) {
+        return null;
+      }
+      try {
+        return JSON.parse(data.textContent);
+      } catch (err) {
+        return null;
+      }
+    })();
 
     let activeCategory = "";
     let activeTag = "";
@@ -207,32 +221,173 @@
       sync(tagButtons, "data-filter-tag", activeTag);
     };
 
+    const createCard = (post) => {
+      const card = document.createElement("article");
+      card.className = "post-card";
+      card.setAttribute("data-sheen", "");
+
+      const meta = document.createElement("header");
+      meta.className = "card-meta";
+      const time = document.createElement("time");
+      if (post.datetime) {
+        time.setAttribute("datetime", post.datetime);
+      }
+      time.textContent = post.date || "";
+      meta.appendChild(time);
+      if (post.categories && post.categories.length) {
+        const dot = document.createElement("span");
+        dot.className = "meta-dot";
+        dot.setAttribute("aria-hidden", "true");
+        const cat = document.createElement("span");
+        cat.className = "meta-cat";
+        cat.textContent = post.categories[0].name;
+        meta.appendChild(dot);
+        meta.appendChild(cat);
+      }
+      card.appendChild(meta);
+
+      const title = document.createElement("h2");
+      title.className = "card-title";
+      const titleLink = document.createElement("a");
+      titleLink.href = post.path;
+      titleLink.textContent = post.title;
+      title.appendChild(titleLink);
+      card.appendChild(title);
+
+      const summary = document.createElement("p");
+      summary.className = "card-summary";
+      summary.textContent = post.summary || "";
+      card.appendChild(summary);
+
+      const foot = document.createElement("footer");
+      foot.className = "card-foot";
+      const tags = document.createElement("div");
+      tags.className = "card-tags";
+      (post.tags || []).forEach((tag) => {
+        const tagLink = document.createElement("a");
+        tagLink.className = "tag";
+        tagLink.href = tag.path;
+        tagLink.textContent = "# " + tag.name;
+        tags.appendChild(tagLink);
+      });
+      foot.appendChild(tags);
+      const more = document.createElement("a");
+      more.className = "read-more";
+      more.href = post.path;
+      more.textContent = "阅读全文";
+      const icon = document.createElement("i");
+      icon.className = "fa-solid fa-arrow-right-long";
+      icon.setAttribute("aria-hidden", "true");
+      more.appendChild(icon);
+      foot.appendChild(more);
+      card.appendChild(foot);
+      return card;
+    };
+
+    const clearClientCards = () => {
+      if (!postList) {
+        return;
+      }
+      postList.querySelectorAll(".post-card:not([data-title])").forEach((el) => el.remove());
+      postList.classList.remove("is-filtered");
+    };
+
+    const matchesPost = (title, categories, tags, keyword) => {
+      const matchTitle = !keyword || normalize(title).includes(keyword);
+      const matchCategory =
+        !activeCategory ||
+        (categories || []).some((name) => normalize(name) === normalize(activeCategory));
+      const matchTag =
+        !activeTag || (tags || []).some((name) => normalize(name) === normalize(activeTag));
+      return matchTitle && matchCategory && matchTag;
+    };
+
     const applyFilter = () => {
       const keyword = normalize(searchInput ? searchInput.value : "");
-      let visible = 0;
+      const hasFilter = Boolean(keyword || activeCategory || activeTag);
 
-      postItems.forEach((item) => {
-        const matchTitle = !keyword || normalize(item.getAttribute("data-title")).includes(keyword);
-        const matchCategory =
-          !activeCategory ||
-          splitTokens(item.getAttribute("data-categories")).includes(normalize(activeCategory));
-        const matchTag = !activeTag || splitTokens(item.getAttribute("data-tags")).includes(normalize(activeTag));
-        const show = matchTitle && matchCategory && matchTag;
-        item.hidden = !show;
-        if (show) {
-          visible += 1;
+      if (!hasFilter) {
+        clearClientCards();
+        postItems.forEach((item) => {
+          item.hidden = false;
+        });
+        if (paginator) {
+          paginator.hidden = false;
         }
-      });
+        if (countLabel) {
+          countLabel.textContent = `${postItems.length} 篇`;
+        }
+        if (emptyHint) {
+          emptyHint.hidden = true;
+        }
+        if (clearButton) {
+          clearButton.disabled = true;
+        }
+        updateChips();
+        return;
+      }
 
-      if (countLabel) {
-        countLabel.textContent = `${visible} 篇`;
-      }
-      if (emptyHint) {
-        emptyHint.hidden = visible > 0;
-      }
       if (clearButton) {
-        clearButton.disabled = !keyword && !activeCategory && !activeTag;
+        clearButton.disabled = false;
       }
+
+      if (allPosts) {
+        postItems.forEach((item) => {
+          item.hidden = true;
+        });
+        if (paginator) {
+          paginator.hidden = true;
+        }
+        if (postList) {
+          clearClientCards();
+          postList.classList.add("is-filtered");
+        }
+
+        let total = 0;
+        allPosts.forEach((post) => {
+          const match = matchesPost(
+            post.title,
+            (post.categories || []).map((c) => c.name),
+            (post.tags || []).map((t) => t.name),
+            keyword
+          );
+          if (!match) {
+            return;
+          }
+          total += 1;
+          if (postList) {
+            postList.appendChild(createCard(post));
+          }
+        });
+
+        if (countLabel) {
+          countLabel.textContent = `${total} 篇`;
+        }
+        if (emptyHint) {
+          emptyHint.hidden = total > 0;
+        }
+      } else {
+        let visible = 0;
+        postItems.forEach((item) => {
+          const show = matchesPost(
+            item.getAttribute("data-title"),
+            splitTokens(item.getAttribute("data-categories")),
+            splitTokens(item.getAttribute("data-tags")),
+            keyword
+          );
+          item.hidden = !show;
+          if (show) {
+            visible += 1;
+          }
+        });
+        if (countLabel) {
+          countLabel.textContent = `${visible} 篇`;
+        }
+        if (emptyHint) {
+          emptyHint.hidden = visible > 0;
+        }
+      }
+
       updateChips();
     };
 
