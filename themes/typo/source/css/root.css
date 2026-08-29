@@ -36,7 +36,15 @@
   --radius-panel: 12px;
   --radius-field: 8px;
 
+  --header-space: calc(clamp(10px, 1.6vw, 18px) + 20px + clamp(3.15rem, 6.3vw, 3.89rem) + 10px);
+
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-space: 122px;
+  }
 }
 
 [data-theme="dark"] {
@@ -85,6 +93,7 @@ html {
 
 body {
   margin: 0;
+  padding-top: var(--header-space);
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
