@@ -9,15 +9,18 @@ page.posts.each(function (post) {
 %>
 
 <% if (is_tag() || is_category()) { %>
+<% var totalCount = is_tag()
+  ? (site.tags.findOne({ name: page.tag }) || { length: 0 }).length
+  : (site.categories.findOne({ name: page.category }) || { length: 0 }).length; %>
 <header class="filter-plate" data-sheen>
-  <p class="plate-label"><%= is_tag() ? "标签" : "分类" %></p>
+  <p class="plate-label"><%= is_tag() ? "标签" : "分类" %> · <%= totalCount %> 篇</p>
   <h1 class="plate-name"><%= is_tag() ? "# " + (page.tag || "") : page.category %></h1>
   <a class="plate-link" href="<%- url_for() %>">查看全部文章<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
 </header>
 <% } else { %>
 <header class="archives-head">
   <h1 class="plate-name">归档</h1>
-  <p class="archives-sub">共 <%= page.posts.length %> 篇</p>
+  <p class="archives-sub">共 <%= site.posts.length %> 篇</p>
 </header>
 <% } %>
 
