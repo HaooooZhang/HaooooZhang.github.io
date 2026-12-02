@@ -72,100 +72,6 @@
     darkQuery.addListener(onSystemThemeChange);
   }
 
-  let requestPanelPlace = null;
-
-  const initIndexPanel = () => {
-    const toggles = Array.from(document.querySelectorAll("[data-index-toggle]"));
-    const panel = document.querySelector("[data-index-panel]");
-    if (toggles.length === 0 || !panel) {
-      return;
-    }
-
-    const searchInput = panel.querySelector("[data-filter-title]");
-    let isOpen = false;
-    let activeToggle = toggles[toggles.length - 1];
-
-    const pickVisibleToggle = () => {
-      const visible = toggles.find((toggle) => {
-        const rect = toggle.getBoundingClientRect();
-        return rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
-      });
-      return visible || activeToggle;
-    };
-
-    const place = () => {
-      activeToggle = pickVisibleToggle();
-      const rect = activeToggle.getBoundingClientRect();
-      const right = window.innerWidth < 640 ? 12 : Math.max(12, window.innerWidth - rect.right);
-      panel.style.setProperty("--panel-top", `${Math.round(rect.bottom + 10)}px`);
-      panel.style.setProperty("--panel-right", `${Math.round(right)}px`);
-    };
-
-    const setExpanded = (open) => {
-      toggles.forEach((toggle) => {
-        toggle.setAttribute("aria-expanded", open ? "true" : "false");
-        toggle.setAttribute("aria-label", open ? "关闭文章索引与筛选" : "打开文章索引与筛选");
-      });
-    };
-
-    const setOpen = (open) => {
-      isOpen = open;
-      panel.classList.toggle("is-open", open);
-      setExpanded(open);
-      if (open) {
-        place();
-        if (finePointerQuery.matches && searchInput) {
-          window.setTimeout(() => {
-            if (isOpen) {
-              searchInput.focus();
-            }
-          }, reduceMotionQuery.matches ? 0 : 180);
-        }
-      }
-    };
-
-    toggles.forEach((toggle) => {
-      toggle.addEventListener("click", () => {
-        activeToggle = toggle;
-        setOpen(!isOpen);
-      });
-    });
-
-    if (new URLSearchParams(window.location.search).has("panel")) {
-      setOpen(true);
-    }
-
-    document.addEventListener("pointerdown", (event) => {
-      if (!isOpen) {
-        return;
-      }
-      if (panel.contains(event.target)) {
-        return;
-      }
-      if (toggles.some((toggle) => toggle.contains(event.target))) {
-        return;
-      }
-      setOpen(false);
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && isOpen) {
-        setOpen(false);
-        activeToggle.focus();
-      }
-    });
-
-    window.addEventListener("resize", () => {
-      if (isOpen) {
-        place();
-      }
-    });
-
-    requestPanelPlace = place;
-  };
-
-  initIndexPanel();
-
   const initCondensingHeader = () => {
     const header = document.querySelector("[data-site-header]");
     if (!header) {
@@ -190,9 +96,6 @@
       ticking = false;
       const scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
       header.classList.toggle("is-condensed", scrollTop > 40);
-      if (requestPanelPlace) {
-        requestPanelPlace();
-      }
     };
 
     const onScroll = () => {
@@ -245,11 +148,50 @@
       }
     })();
 
-    let activeCategory = "";
-    let activeTag = "";
+    const params = new URLSearchParams(location.search);
+    const supportedValue = (buttons, key, attr) =>
+      buttons.some(button => button.getAttribute(attr) === params.get(key)) ? params.get(key) : "";
+    let activeCategory = supportedValue(categoryButtons, "category", "data-filter-category");
+    let activeTag = supportedValue(tagButtons, "tag", "data-filter-tag");
+    searchInput.value = params.get("q") || "";
+
+    const toggle = panel.querySelector("[data-index-toggle]");
+    const options = document.getElementById("index-options");
+    const setOpen = open => {
+      options.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    setOpen(params.has("panel"));
+    toggle.addEventListener("click", () => setOpen(options.hidden));
+    panel.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !options.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
 
     const normalize = (text) => (text || "").toLowerCase().trim();
     const splitTokens = (text) => (text || "").split("||").map(normalize).filter(Boolean);
+
+    const moreTags = panel.querySelector("[data-more-tags]");
+    const extraTags = tagButtons.filter(button => button.hasAttribute("data-extra-tag"));
+    const updateTagVisibility = () => {
+      if (!moreTags) return;
+      const expanded = moreTags.getAttribute("aria-expanded") === "true";
+      let otherCount = 0;
+      for (const button of extraTags) {
+        const selected = button.getAttribute("aria-pressed") === "true";
+        button.hidden = !expanded && !selected;
+        if (!selected) otherCount++;
+      }
+      moreTags.hidden = !otherCount && !expanded;
+      moreTags.textContent = expanded ? "收起标签" : `更多标签（${otherCount}）`;
+    };
+    moreTags?.addEventListener("click", () => {
+      const expanded = moreTags.getAttribute("aria-expanded") === "true";
+      moreTags.setAttribute("aria-expanded", String(!expanded));
+      updateTagVisibility();
+    });
 
     const updateChips = () => {
       const sync = (buttons, attr, activeValue) => {
@@ -261,12 +203,12 @@
       };
       sync(categoryButtons, "data-filter-category", activeCategory);
       sync(tagButtons, "data-filter-tag", activeTag);
+      updateTagVisibility();
     };
 
     const createCard = (post) => {
       const card = document.createElement("article");
       card.className = "post-card";
-      card.setAttribute("data-sheen", "");
 
       const meta = document.createElement("header");
       meta.className = "card-meta";
@@ -313,15 +255,6 @@
         tags.appendChild(tagLink);
       });
       foot.appendChild(tags);
-      const more = document.createElement("a");
-      more.className = "read-more";
-      more.href = post.path;
-      more.textContent = "阅读全文";
-      const icon = document.createElement("i");
-      icon.className = "fa-solid fa-arrow-right-long";
-      icon.setAttribute("aria-hidden", "true");
-      more.appendChild(icon);
-      foot.appendChild(more);
       card.appendChild(foot);
       return card;
     };
@@ -331,7 +264,6 @@
         return;
       }
       postList.querySelectorAll(".post-card:not([data-title])").forEach((el) => el.remove());
-      postList.classList.remove("is-filtered");
     };
 
     const matchesPost = (title, categories, tags, keyword) => {
@@ -347,6 +279,15 @@
     const applyFilter = () => {
       const keyword = normalize(searchInput ? searchInput.value : "");
       const hasFilter = Boolean(keyword || activeCategory || activeTag);
+
+      const url = new URL(location.href);
+      for (const [name, value] of [["q", searchInput.value.trim()], ["category", activeCategory], ["tag", activeTag]]) {
+        if (value) url.searchParams.set(name, value);
+        else url.searchParams.delete(name);
+      }
+      if (url.href !== location.href) history.replaceState(history.state, "", url);
+      panel.querySelector("[data-filter-status]").hidden = !hasFilter;
+      const criteria = [searchInput.value.trim(), activeCategory, activeTag].filter(Boolean).join(" · ");
 
       if (!hasFilter) {
         clearClientCards();
@@ -382,7 +323,6 @@
         }
         if (postList) {
           clearClientCards();
-          postList.classList.add("is-filtered");
         }
 
         let total = 0;
@@ -403,7 +343,7 @@
         });
 
         if (countLabel) {
-          countLabel.textContent = `${total} 篇`;
+          countLabel.textContent = `${criteria} · ${total} 篇`;
         }
         if (emptyHint) {
           emptyHint.hidden = total > 0;
@@ -423,7 +363,7 @@
           }
         });
         if (countLabel) {
-          countLabel.textContent = `${visible} 篇`;
+          countLabel.textContent = `${criteria} · ${visible} 篇`;
         }
         if (emptyHint) {
           emptyHint.hidden = visible > 0;

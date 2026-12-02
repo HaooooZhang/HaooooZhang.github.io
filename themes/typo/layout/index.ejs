@@ -1,38 +1,47 @@
-<aside class="index-panel" id="index-panel" data-index-panel aria-label="文章索引与筛选">
-  <div class="index-search">
-    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-    <input type="search" placeholder="搜索文章标题…" aria-label="搜索文章标题" autocomplete="off" data-filter-title />
+<section class="index-panel" data-index-panel aria-label="搜索与筛选">
+  <div class="index-tools">
+    <label class="index-search">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" placeholder="搜索文章标题…" aria-label="搜索文章标题" autocomplete="off" data-filter-title />
+    </label>
+    <button class="index-toggle" type="button" data-index-toggle aria-expanded="false" aria-controls="index-options">
+      筛选 <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </button>
   </div>
+  <div id="index-options" hidden>
+    <section class="index-group">
+      <h2 class="index-label">分类</h2>
+      <div class="index-chips">
+        <% site.categories.sort('name').each(function (category) { %>
+        <button class="chip" type="button" data-filter-category="<%= category.name %>" aria-pressed="false">
+          <span class="name"><%= category.name %></span>
+          <span class="count"><%= category.length %></span>
+        </button>
+        <% }) %>
+      </div>
+    </section>
 
-  <section class="index-group">
-    <h3 class="index-label">分类</h3>
-    <div class="index-chips">
-      <% site.categories.sort('name').each(function (category) { %>
-      <button class="chip" type="button" data-filter-category="<%= category.name %>" aria-pressed="false">
-        <span class="name"><%= category.name %></span>
-        <span class="count"><%= category.length %></span>
-      </button>
-      <% }) %>
-    </div>
-  </section>
-
-  <section class="index-group">
-    <h3 class="index-label">标签</h3>
-    <div class="index-chips">
-      <% site.tags.sort('-length').each(function (tag) { %>
-      <button class="chip" type="button" data-filter-tag="<%= tag.name %>" aria-pressed="false">
-        <span class="name"><%= tag.name %></span>
-        <span class="count"><%= tag.length %></span>
-      </button>
-      <% }) %>
-    </div>
-  </section>
-
-  <div class="index-panel-foot">
-    <button class="index-clear" type="button" data-filter-clear disabled>清除筛选</button>
+    <section class="index-group">
+      <h2 class="index-label">标签</h2>
+      <div class="index-chips">
+        <% const primaryTagCount = 5; %>
+        <% site.tags.sort('-length').each(function (tag, index) { %>
+        <button class="chip" type="button" data-filter-tag="<%= tag.name %>" aria-pressed="false"<% if (index >= primaryTagCount) { %> data-extra-tag hidden<% } %>>
+          <span class="name"><%= tag.name %></span>
+          <span class="count"><%= tag.length %></span>
+        </button>
+        <% }) %>
+        <% if (site.tags.length > primaryTagCount) { %>
+        <button class="more-tags" type="button" data-more-tags aria-expanded="false">更多标签（<%= site.tags.length - primaryTagCount %>）</button>
+        <% } %>
+      </div>
+    </section>
+  </div>
+  <div class="index-panel-foot" data-filter-status hidden>
     <span class="index-count" data-filter-count aria-live="polite"></span>
+    <button class="index-clear" type="button" data-filter-clear>清除筛选</button>
   </div>
-</aside>
+</section>
 
 <script id="all-posts-data" type="application/json"><%- JSON.stringify(site.posts.sort('date', -1).map(function (post) {
   var summary = strip_html(post.excerpt || post.content);
@@ -51,7 +60,7 @@
   <% page.posts.each(function (post) { %>
   <% var summary = strip_html(post.excerpt || post.content); %>
   <% var categories = post.categories.map(function (c) { return c.name; }); %>
-  <article class="post-card" data-sheen
+  <article class="post-card"
     data-title="<%= post.title %>"
     data-categories="<%= categories.join('||') %>"
     data-tags="<%= post.tags.map(function (t) { return t.name; }).join('||') %>">
@@ -70,7 +79,6 @@
         <a class="tag" href="<%- url_for(tag.path) %>"># <%= tag.name %></a>
         <% }) %>
       </div>
-      <a class="read-more" href="<%- url_for(post.path) %>">阅读全文<i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i></a>
     </footer>
   </article>
   <% }) %>

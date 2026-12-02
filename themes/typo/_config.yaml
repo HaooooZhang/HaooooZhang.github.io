@@ -4,7 +4,7 @@ icon: /icon.svg
 
 menu:
   归档: /archives
-  关于: /about
+  关于: /about/
 
 category_icons:
   default: fa-solid fa-folder

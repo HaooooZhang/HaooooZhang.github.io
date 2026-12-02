@@ -2,7 +2,7 @@
 
 .post-head {
   max-width: var(--measure);
-  margin: 0 auto clamp(26px, 4vw, 40px);
+  margin: 0 auto clamp(32px, 5vw, 56px);
 }
 
 .post-meta {
@@ -10,7 +10,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
   font-size: 0.85rem;
   letter-spacing: 0.05em;
   color: var(--mist);
@@ -41,7 +41,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
 .post-content {
@@ -89,9 +89,8 @@
 }
 
 .post-content h2 {
-  font-size: 1.45em;
-  padding-bottom: 0.35em;
-  border-bottom: 1px solid var(--hairline);
+  font-size: 1.55em;
+  margin-block: 2.2em 0.65em;
 }
 
 .post-content h3 {
@@ -137,7 +136,7 @@
 }
 
 .post-content a {
-  color: var(--ink);
+  color: var(--link);
   text-decoration: underline;
   text-decoration-color: var(--quote-line);
   text-decoration-thickness: 1px;
